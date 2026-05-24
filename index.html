@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Our Services — Ascent Hospitality Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#f5f0e8;
+  --cream-light:#faf8f3;
+  --beige:#e8dfd0;
+  --beige-mid:#d4c9b8;
+  --brown-dark:#1e0f05;
+  --brown-mid:#2c1a0e;
+  --brown-warm:#6b3d1e;
+  --brown-accent:#8b5e3c;
+  --gold:#c9973a;
+  --gold-light:#ddb96a;
+  --gold-pale:#f0ddb0;
+  --white:#ffffff;
+  --text-primary:#1a0e06;
+  --text-secondary:#4a3020;
+  --text-muted:#8a7060;
+  --ff-serif:'Cormorant Garamond',Georgia,serif;
+  --ff-sans:'Jost',sans-serif;
+  --ease:cubic-bezier(.25,.46,.45,.94);
+  --t:.4s;
+  --tf:.22s;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--ff-sans);background:var(--cream-light);color:var(--text-primary);overflow-x:hidden}
+
+/* ── NAVBAR ── */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:0 56px;height:78px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:background var(--t),height var(--t),box-shadow var(--t);
+  background:transparent;
+}
+#nav.scrolled{background:rgba(20,9,2,.96);backdrop-filter:blur(14px);height:64px;box-shadow:0 2px 40px rgba(0,0,0,.28)}
+.nav-logo img{height:42px;object-fit:contain;filter:brightness(0) invert(1);transition:opacity var(--tf)}
+.nav-logo img:hover{opacity:.82}
+.nav-links{display:flex;align-items:center;gap:34px;list-style:none}
+.nav-links a{color:rgba(255,255,255,.86);text-decoration:none;font-family:var(--ff-sans);font-size:11.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;position:relative;padding-bottom:3px;transition:color var(--tf)}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--gold-light);transition:width var(--t)}
+.nav-links a:hover{color:var(--gold-light)}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-links a.active{color:var(--gold-light)}
+.nav-dropdown{position:relative}
+.nav-dropdown-menu{display:none;position:absolute;top:calc(100% + 18px);left:50%;transform:translateX(-50%);background:rgba(20,9,2,.97);backdrop-filter:blur(18px);border:1px solid rgba(201,151,58,.18);border-radius:3px;min-width:270px;padding:8px 0;list-style:none;box-shadow:0 20px 56px rgba(0,0,0,.4)}
+.nav-dropdown:hover .nav-dropdown-menu{display:block}
+.nav-dropdown-menu li a{display:block;padding:11px 22px;font-size:12px;color:rgba(255,255,255,.78);text-transform:none;font-weight:400;transition:background var(--tf),color var(--tf)}
+.nav-dropdown-menu li a:hover{background:rgba(201,151,58,.12);color:var(--gold-light)}
+.nav-dropdown-menu li a::after{display:none}
+.nav-book{background:var(--gold);color:var(--brown-dark) !important;padding:10px 22px !important;border-radius:2px;font-weight:600 !important;letter-spacing:.14em !important;font-size:10.5px !important;transition:background var(--tf) !important}
+.nav-book:hover{background:var(--gold-light) !important}
+.nav-book::after{display:none !important}
+.nav-ham{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.nav-ham span{width:24px;height:1.5px;background:rgba(255,255,255,.85);display:block;border-radius:2px}
+
+/* ── HERO ── */
+#hero{
+  position:relative;height:88vh;min-height:620px;overflow:hidden;
+  display:flex;align-items:flex-end;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background-image:url('https://images.unsplash.com/photo-1559599101-f09722fb4948?w=1800&q=80');
+  background-size:cover;background-position:center 30%;
+  animation:kb 14s var(--ease) infinite alternate;
+}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1)}}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(105deg,rgba(10,4,0,.78) 0%,rgba(10,4,0,.48) 55%,rgba(10,4,0,.28) 100%);
+}
+.hero-content{
+  position:relative;z-index:2;
+  padding:0 80px 80px;
+  max-width:820px;
+}
+.hero-eye{display:inline-block;font-family:var(--ff-sans);font-size:10px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-light);margin-bottom:20px;opacity:0;transform:translateY(12px);animation:fu .9s ease .3s forwards}
+.hero-h1{font-family:var(--ff-serif);font-size:clamp(42px,5.5vw,78px);font-weight:300;line-height:1.08;color:var(--white);letter-spacing:.01em;margin-bottom:22px;opacity:0;transform:translateY(22px);animation:fu 1s ease .5s forwards}
+.hero-h1 em{font-style:italic;color:var(--gold-light)}
+.hero-sub{font-family:var(--ff-sans);font-size:15.5px;font-weight:300;line-height:1.82;color:rgba(255,255,255,.74);max-width:560px;margin-bottom:38px;opacity:0;transform:translateY(14px);animation:fu 1s ease .75s forwards}
+.hero-cta-row{display:flex;gap:16px;flex-wrap:wrap;opacity:0;animation:fu .9s ease 1s forwards}
+.btn-gold{display:inline-flex;align-items:center;gap:10px;padding:14px 36px;background:var(--gold);color:var(--brown-dark);text-decoration:none;font-family:var(--ff-sans);font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;border-radius:2px;transition:background var(--t),box-shadow var(--t)}
+.btn-gold:hover{background:var(--gold-light);box-shadow:0 6px 32px rgba(201,151,58,.35)}
+.btn-outline-w{display:inline-flex;align-items:center;gap:10px;padding:14px 36px;border:1px solid rgba(255,255,255,.5);color:var(--white);text-decoration:none;font-family:var(--ff-sans);font-size:10.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;border-radius:2px;transition:background var(--t),border-color var(--t)}
+.btn-outline-w:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.8)}
+.scroll-hint{position:absolute;right:52px;bottom:48px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:9px;color:rgba(255,255,255,.42);font-size:9px;letter-spacing:.24em;text-transform:uppercase}
+.s-line{width:1px;height:44px;background:rgba(255,255,255,.18);position:relative;overflow:hidden}
+.s-line::after{content:'';position:absolute;top:-100%;left:0;width:100%;height:100%;background:var(--gold);animation:sd 2.2s ease-in-out infinite}
+@keyframes sd{0%{top:-100%}100%{top:200%}}
+@keyframes fu{to{opacity:1;transform:translateY(0)}}
+
+/* ── BOOKING BAR ── */
+#booking{
+  position:relative;z-index:10;
+  background:var(--white);
+  box-shadow:0 6px 40px rgba(0,0,0,.09);
+  border-bottom:1px solid rgba(232,223,208,.7);
+}
+.bk-inner{
+  max-width:1100px;margin:0 auto;
+  padding:22px 52px;
+  display:flex;align-items:flex-end;gap:0;flex-wrap:wrap;
+}
+.bk-field{flex:1;min-width:150px;padding:0 22px;border-right:1px solid var(--beige)}
+.bk-field:first-child{padding-left:0}
+.bk-field.last-f{border-right:none;padding-right:0;flex:none}
+.bk-field label{display:block;font-size:8.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px}
+.bk-field select,.bk-field input[type=text]{width:100%;border:none;outline:none;background:transparent;font-family:var(--ff-sans);font-size:13.5px;font-weight:400;color:var(--text-primary);appearance:none;padding-bottom:5px;border-bottom:1px solid transparent;cursor:pointer;transition:border-color var(--tf)}
+.bk-field select:focus,.bk-field input:focus{border-bottom-color:var(--gold)}
+.bk-date-row{display:flex;align-items:center;gap:8px}
+.bk-date-row input[type=date]{border:none;outline:none;background:transparent;font-family:var(--ff-sans);font-size:13.5px;font-weight:400;color:var(--text-primary);padding-bottom:5px;border-bottom:1px solid transparent;cursor:pointer;transition:border-color var(--tf);width:auto}
+.bk-date-row input[type=date]:focus{border-bottom-color:var(--gold)}
+.bk-sep{font-size:12px;color:var(--text-muted);flex-shrink:0}
+.bk-room-row{display:flex;align-items:center;justify-content:space-between;padding-bottom:5px;border-bottom:1px solid transparent;cursor:pointer;transition:border-color var(--tf)}
+.bk-room-row:hover{border-bottom-color:var(--gold)}
+.bk-room-text{font-size:13.5px;color:var(--text-primary)}
+.bk-room-plus{width:20px;height:20px;border:1px solid var(--beige-mid);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--text-muted)}
+.bk-btn{background:var(--brown-dark);color:var(--white);border:none;padding:14px 34px;font-family:var(--ff-sans);font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;border-radius:2px;cursor:pointer;white-space:nowrap;transition:background var(--t)}
+.bk-btn:hover{background:var(--brown-warm)}
+
+/* ── COMMONS ── */
+section{padding:100px 0}
+.container{max-width:1200px;margin:0 auto;padding:0 56px}
+.sec-eye{font-family:var(--ff-sans);font-size:9.5px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;display:block}
+.sec-title{font-family:var(--ff-serif);font-size:clamp(34px,4vw,56px);font-weight:300;color:var(--text-primary);line-height:1.12;letter-spacing:.01em}
+.sec-title em{font-style:italic;color:var(--brown-warm)}
+.sec-hdr{margin-bottom:68px}
+.sec-hdr.center{text-align:center}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .85s ease,transform .85s var(--ease)}
+.reveal.on{opacity:1;transform:translateY(0)}
+.rd1{transition-delay:.08s}.rd2{transition-delay:.18s}.rd3{transition-delay:.28s}.rd4{transition-delay:.38s}.rd5{transition-delay:.46s}
+
+/* ── STORY OF ASCENT ── */
+#story{background:var(--cream-light);padding:108px 0}
+.story-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:96px;align-items:center}
+.story-left{}
+.story-eyebrow-line{display:flex;align-items:center;gap:16px;margin-bottom:28px}
+.story-eyebrow-line::before{content:'';width:40px;height:1px;background:var(--gold)}
+.story-eyebrow-line span{font-size:9.5px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.story-h2{font-family:var(--ff-serif);font-size:clamp(38px,4.5vw,60px);font-weight:300;color:var(--text-primary);line-height:1.1;margin-bottom:32px}
+.story-h2 em{font-style:italic;color:var(--brown-warm)}
+.story-lead{font-family:var(--ff-serif);font-size:19px;font-weight:400;color:var(--text-secondary);line-height:1.75;margin-bottom:22px;font-style:italic}
+.story-body{font-size:14.5px;line-height:1.9;color:var(--text-muted);margin-bottom:18px}
+.story-signature{margin-top:38px;padding-top:32px;border-top:1px solid var(--beige);display:flex;align-items:center;gap:18px}
+.story-sig-avatar{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--beige)}
+.story-sig-info{}
+.story-sig-name{font-family:var(--ff-serif);font-size:17px;font-weight:400;color:var(--text-primary)}
+.story-sig-role{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);margin-top:3px}
+.story-right{}
+.story-img-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:14px}
+.story-img-grid .img-a{grid-row:1/3;border-radius:4px;overflow:hidden;height:480px}
+.story-img-grid .img-b{border-radius:4px;overflow:hidden;height:226px}
+.story-img-grid .img-c{border-radius:4px;overflow:hidden;height:226px;position:relative}
+.story-img-grid img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.story-img-grid div:hover img{transform:scale(1.05)}
+.story-img-badge{position:absolute;bottom:16px;left:16px;background:rgba(30,15,5,.75);backdrop-filter:blur(8px);padding:10px 16px;border-radius:3px;border-left:2px solid var(--gold)}
+.story-img-badge p{font-family:var(--ff-serif);font-size:18px;color:var(--white);font-weight:300}
+.story-img-badge span{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-light)}
+
+/* ── VISION & MISSION ── */
+#vision{background:var(--brown-dark);padding:100px 0;position:relative;overflow:hidden}
+.vision-bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1590490360182-c33d57733427?w=1400&q=60');background-size:cover;background-position:center;opacity:.08}
+.vision-inner{position:relative;z-index:1}
+.vision-header{text-align:center;margin-bottom:72px}
+.vision-header .sec-eye{color:var(--gold-light)}
+.vision-header .sec-title{color:var(--white)}
+.vision-header .sec-title em{color:var(--gold-light)}
+.vision-header p{font-size:15px;color:rgba(255,255,255,.6);max-width:560px;margin:18px auto 0;line-height:1.8}
+.vm-grid{display:grid;grid-template-columns:1fr 1px 1fr;gap:0;align-items:stretch}
+.vm-divider{background:rgba(255,255,255,.1)}
+.vm-block{padding:52px 64px}
+.vm-icon{width:48px;height:48px;margin-bottom:28px;display:flex;align-items:center;justify-content:center}
+.vm-icon svg{width:40px;height:40px;stroke:var(--gold);fill:none;stroke-width:1.2}
+.vm-label{font-size:9.5px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:block}
+.vm-headline{font-family:var(--ff-serif);font-size:clamp(24px,3vw,38px);font-weight:300;color:var(--white);line-height:1.22;margin-bottom:20px}
+.vm-headline em{font-style:italic;color:var(--gold-light)}
+.vm-body{font-size:14.5px;line-height:1.85;color:rgba(255,255,255,.62)}
+.vm-pillars{margin-top:28px;display:flex;flex-direction:column;gap:10px}
+.vm-pillar{display:flex;align-items:center;gap:12px;font-size:13px;color:rgba(255,255,255,.72)}
+.vm-pillar::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0}
+.vm-metrics{margin-top:72px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid rgba(255,255,255,.08);padding-top:52px}
+.vm-metric{text-align:center;padding:0 32px;border-right:1px solid rgba(255,255,255,.08)}
+.vm-metric:last-child{border-right:none}
+.vm-num{font-family:var(--ff-serif);font-size:48px;font-weight:300;color:var(--gold-light);line-height:1;display:block;margin-bottom:10px}
+.vm-lbl{font-size:9.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.48)}
+
+/* ── OUR PEOPLE ── */
+#people{background:var(--cream);padding:100px 0}
+.people-intro{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;margin-bottom:72px}
+.people-intro-right p{font-size:15px;line-height:1.85;color:var(--text-muted)}
+.people-tagline{font-family:var(--ff-serif);font-size:19px;font-style:italic;color:var(--brown-warm);margin-top:18px}
+.people-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:24px}
+.people-card{border-radius:4px;overflow:hidden;position:relative;cursor:pointer}
+.people-card-img{overflow:hidden;position:relative}
+.people-card-img img{width:100%;object-fit:cover;display:block;transition:transform .9s var(--ease)}
+.people-card.featured .people-card-img img{height:520px}
+.people-card:not(.featured) .people-card-img img{height:370px}
+.people-card:hover .people-card-img img{transform:scale(1.06)}
+.people-card-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,4,0,.88) 0%,rgba(10,4,0,.12) 55%,transparent 100%);transition:background var(--t)}
+.people-card:hover .people-card-overlay{background:linear-gradient(to top,rgba(10,4,0,.96) 0%,rgba(10,4,0,.3) 65%,rgba(10,4,0,.06) 100%)}
+.people-card-info{position:absolute;bottom:0;left:0;right:0;padding:28px}
+.people-card-name{font-family:var(--ff-serif);font-size:22px;font-weight:400;color:var(--white);line-height:1.25;margin-bottom:6px}
+.people-card.featured .people-card-name{font-size:26px}
+.people-card-role{font-size:9.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-light)}
+.people-card-quote{font-family:var(--ff-serif);font-size:14px;font-style:italic;color:rgba(255,255,255,.7);margin-top:10px;line-height:1.6;opacity:0;transform:translateY(8px);transition:opacity var(--t),transform var(--t)}
+.people-card:hover .people-card-quote{opacity:1;transform:translateY(0)}
+.people-philosophy{margin-top:72px;background:var(--white);border-radius:4px;padding:52px 64px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;box-shadow:0 2px 28px rgba(0,0,0,.06)}
+.people-phil-item{}
+.people-phil-num{font-family:var(--ff-serif);font-size:42px;font-weight:300;color:var(--gold);line-height:1;margin-bottom:14px;display:block}
+.people-phil-title{font-family:var(--ff-serif);font-size:20px;font-weight:400;color:var(--text-primary);margin-bottom:10px}
+.people-phil-body{font-size:13.5px;line-height:1.78;color:var(--text-muted)}
+
+/* ── OUR SERVICES ── */
+#services{background:var(--cream-light);padding:100px 0}
+.svc-hero-banner{
+  position:relative;border-radius:4px;overflow:hidden;margin-bottom:80px;
+}
+.svc-hero-banner img{width:100%;height:460px;object-fit:cover;display:block;transition:transform 1.2s var(--ease)}
+.svc-hero-banner:hover img{transform:scale(1.03)}
+.svc-hero-banner-overlay{position:absolute;inset:0;background:linear-gradient(105deg,rgba(10,4,0,.8) 0%,rgba(10,4,0,.42) 60%,transparent 100%)}
+.svc-hero-banner-content{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:64px 72px;max-width:680px}
+.svc-banner-eye{font-size:9.5px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-light);margin-bottom:18px;display:block}
+.svc-banner-h{font-family:var(--ff-serif);font-size:clamp(36px,4vw,58px);font-weight:300;color:var(--white);line-height:1.1;margin-bottom:20px}
+.svc-banner-h em{font-style:italic;color:var(--gold-light)}
+.svc-banner-p{font-size:15px;line-height:1.8;color:rgba(255,255,255,.76);margin-bottom:34px;max-width:500px}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:56px}
+.svc-card{background:var(--white);border-radius:4px;overflow:hidden;box-shadow:0 2px 20px rgba(0,0,0,.06);transition:transform var(--t),box-shadow var(--t)}
+.svc-card:hover{transform:translateY(-7px);box-shadow:0 20px 56px rgba(0,0,0,.12)}
+.svc-card-img{overflow:hidden;height:220px}
+.svc-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.svc-card:hover .svc-card-img img{transform:scale(1.07)}
+.svc-card-body{padding:28px}
+.svc-card-icon{width:40px;height:40px;margin-bottom:16px;display:flex;align-items:center;justify-content:center}
+.svc-card-icon svg{width:32px;height:32px;stroke:var(--gold);fill:none;stroke-width:1.5}
+.svc-card-title{font-family:var(--ff-serif);font-size:22px;font-weight:400;color:var(--text-primary);margin-bottom:12px;transition:color var(--tf)}
+.svc-card:hover .svc-card-title{color:var(--brown-warm)}
+.svc-card-body p{font-size:13.5px;line-height:1.78;color:var(--text-muted);margin-bottom:22px}
+.svc-card-link{display:inline-flex;align-items:center;gap:8px;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--brown-warm);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:2px;transition:gap var(--tf),color var(--tf)}
+.svc-card-link:hover{gap:14px;color:var(--brown-dark)}
+.svc-partnership-strip{background:var(--brown-dark);border-radius:4px;padding:44px 56px;display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.svc-strip-left{}
+.svc-strip-title{font-family:var(--ff-serif);font-size:30px;font-weight:300;color:var(--white);line-height:1.25;margin-bottom:10px}
+.svc-strip-title em{font-style:italic;color:var(--gold-light)}
+.svc-strip-sub{font-size:14px;color:rgba(255,255,255,.58);line-height:1.7}
+.svc-strip-cta-row{display:flex;gap:14px;flex-shrink:0;flex-wrap:wrap}
+
+/* ── INQUIRY FORM ── */
+#inquiry{background:var(--cream-light);padding:100px 0}
+.inq-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:100px;align-items:start}
+.inq-left{}
+.inq-left .sec-eye{margin-bottom:14px}
+.inq-left .sec-title{margin-bottom:26px}
+.inq-left .sec-title em{color:var(--brown-warm)}
+.inq-desc{font-size:14.5px;line-height:1.85;color:var(--text-muted);margin-bottom:40px}
+.inq-trust{display:flex;flex-direction:column;gap:18px}
+.inq-trust-item{display:flex;align-items:flex-start;gap:16px}
+.inq-trust-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:6px}
+.inq-trust-text{}
+.inq-trust-title{font-family:var(--ff-serif);font-size:18px;font-weight:400;color:var(--text-primary);margin-bottom:4px}
+.inq-trust-body{font-size:13px;color:var(--text-muted);line-height:1.65}
+.inq-contact-strip{margin-top:44px;padding-top:36px;border-top:1px solid var(--beige);display:flex;flex-direction:column;gap:14px}
+.inq-contact-item{display:flex;align-items:center;gap:12px;font-size:13.5px;color:var(--text-secondary)}
+.inq-contact-item a{color:var(--brown-warm);text-decoration:none;transition:color var(--tf)}
+.inq-contact-item a:hover{color:var(--brown-dark)}
+.inq-contact-label{font-size:9.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--text-muted)}
+
+/* FORM */
+.inq-form{background:var(--white);border-radius:4px;padding:52px 48px;box-shadow:0 4px 40px rgba(0,0,0,.08)}
+.form-title{font-family:var(--ff-serif);font-size:28px;font-weight:400;color:var(--text-primary);margin-bottom:8px}
+.form-sub{font-size:13px;color:var(--text-muted);margin-bottom:36px;line-height:1.6}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px}
+.form-row.full{grid-template-columns:1fr}
+.form-group{display:flex;flex-direction:column;gap:8px}
+.form-group label{font-size:9.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--text-muted)}
+.form-group input,.form-group select,.form-group textarea{
+  border:none;border-bottom:1px solid var(--beige-mid);
+  padding:10px 0;background:transparent;font-family:var(--ff-sans);
+  font-size:14px;color:var(--text-primary);outline:none;
+  transition:border-color var(--tf);width:100%;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-bottom-color:var(--gold)}
+.form-group select{appearance:none;cursor:pointer}
+.form-group textarea{resize:vertical;min-height:100px;line-height:1.7}
+.form-group input::placeholder,.form-group textarea::placeholder{color:var(--text-muted);font-size:13.5px}
+.form-submit{
+  display:inline-flex;align-items:center;gap:12px;
+  padding:16px 44px;background:var(--brown-dark);color:var(--white);
+  border:none;font-family:var(--ff-sans);font-size:10.5px;
+  font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+  border-radius:2px;cursor:pointer;margin-top:10px;
+  transition:background var(--t),box-shadow var(--t);
+}
+.form-submit:hover{background:var(--brown-warm);box-shadow:0 6px 28px rgba(44,26,14,.28)}
+.form-note{font-size:11.5px;color:var(--text-muted);margin-top:14px;line-height:1.6}
+
+/* ── FOOTER ── */
+#footer{background:var(--brown-dark);color:rgba(255,255,255,.72);padding:84px 0 0}
+.ft-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:88px;margin-bottom:68px}
+.ft-vid{border-radius:4px;overflow:hidden}
+.ft-vid iframe{width:100%;aspect-ratio:16/9;border:none;display:block}
+.ft-brand{font-family:var(--ff-serif);font-size:30px;font-weight:300;color:var(--white);margin-bottom:30px}
+.ft-ci{display:flex;align-items:flex-start;gap:13px;margin-bottom:18px}
+.ft-ci-icon{flex-shrink:0;color:var(--gold);font-size:13px;margin-top:2px}
+.ft-ci a,.ft-ci span{font-size:13.5px;color:rgba(255,255,255,.68);text-decoration:none;line-height:1.55;transition:color var(--tf)}
+.ft-ci a:hover{color:var(--gold-light)}
+.ft-socials{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
+.ft-spill{display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border:1px solid rgba(255,255,255,.14);border-radius:100px;font-size:11px;color:rgba(255,255,255,.6);text-decoration:none;transition:border-color var(--tf),color var(--tf),background var(--tf)}
+.ft-spill:hover{border-color:var(--gold);color:var(--gold-light);background:rgba(201,151,58,.1)}
+.ft-ctas{margin-top:38px;padding-top:32px;border-top:1px solid rgba(255,255,255,.09);display:flex;gap:12px;flex-wrap:wrap}
+.ft-cta{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border:1px solid rgba(201,151,58,.38);border-radius:2px;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-light);text-decoration:none;transition:background var(--tf),border-color var(--tf)}
+.ft-cta:hover{background:rgba(201,151,58,.14);border-color:var(--gold)}
+.ft-bottom{border-top:1px solid rgba(255,255,255,.07);padding:26px 0;display:flex;align-items:center;justify-content:space-between}
+.ft-bottom p{font-size:11px;color:rgba(255,255,255,.32);letter-spacing:.04em}
+.ft-bottom a{color:rgba(201,151,58,.55);text-decoration:none;transition:color var(--tf)}
+.ft-bottom a:hover{color:var(--gold-light)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  #nav{padding:0 32px}
+  .container{padding:0 32px}
+  .hero-content{padding:0 48px 64px}
+  .story-grid{grid-template-columns:1fr;gap:56px}
+  .story-img-grid .img-a{height:360px}
+  .story-img-grid .img-b,.story-img-grid .img-c{height:180px}
+  .vm-grid{grid-template-columns:1fr;gap:0}
+  .vm-divider{display:none}
+  .vm-block{padding:44px 48px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .vm-metrics{grid-template-columns:repeat(2,1fr);gap:32px}
+  .vm-metric{border-right:none;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:28px}
+  .vm-metric:nth-child(3),.vm-metric:nth-child(4){border-bottom:none}
+  .people-grid{grid-template-columns:1fr 1fr}
+  .people-card.featured{grid-column:1/-1}
+  .people-card.featured .people-card-img img{height:360px}
+  .people-philosophy{grid-template-columns:1fr 1fr}
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .inq-grid{grid-template-columns:1fr;gap:52px}
+  .ft-grid{grid-template-columns:1fr;gap:52px}
+}
+@media(max-width:768px){
+  #nav{padding:0 20px}
+  .nav-links{display:none}
+  .nav-ham{display:flex}
+  .container{padding:0 20px}
+  section{padding:72px 0}
+  #hero{height:76vh;align-items:center}
+  .hero-content{padding:0 24px}
+  .scroll-hint{display:none}
+  .bk-inner{padding:22px 20px;flex-direction:column;gap:18px}
+  .bk-field{border-right:none;padding:0;min-width:unset;width:100%}
+  .bk-field.last-f{width:100%}
+  .story-img-grid{grid-template-columns:1fr}
+  .story-img-grid .img-a,.story-img-grid .img-b,.story-img-grid .img-c{height:240px;grid-row:auto;grid-column:auto}
+  .vm-block{padding:36px 28px}
+  .vm-metrics{grid-template-columns:1fr 1fr}
+  .people-grid{grid-template-columns:1fr}
+  .people-philosophy{grid-template-columns:1fr;padding:36px}
+  .svc-grid{grid-template-columns:1fr}
+  .svc-hero-banner-content{padding:36px}
+  .svc-partnership-strip{flex-direction:column}
+  .form-row{grid-template-columns:1fr}
+  .inq-form{padding:36px 28px}
+  .ft-ctas{flex-direction:column}
+  .ft-bottom{flex-direction:column;gap:10px;text-align:center}
+  .people-intro{grid-template-columns:1fr;gap:32px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav id="nav">
+  <a href="index.html" class="nav-logo">
+    <img src="https://ascenthospitalitygroup.com/img/logo.png" alt="Ascent Hospitality Group"/>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li class="nav-dropdown">
+      <a href="#">Our Hotels ▾</a>
+      <ul class="nav-dropdown-menu">
+        <li><a href="#">Ascent Premiere Hotel & Convention Malang</a></li>
+        <li><a href="#">Ascent Premiere Hotel & Convention Pasuruan</a></li>
+        <li><a href="#">Ascent Hotel & Cafe Malang</a></li>
+        <li><a href="#">Tidar Hotel & Cottages</a></li>
+        <li><a href="#">D'Fresh Guest House & Resto</a></li>
+      </ul>
+    </li>
+    <li><a href="services.html" class="active">Our Services</a></li>
+    <li><a href="#">Articles</a></li>
+    <li><a href="#">Gallery</a></li>
+    <li><a href="#" class="nav-book">Book Now</a></li>
+  </ul>
+  <button class="nav-ham" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-eye">Ascent Hospitality Group — Our Services</span>
+    <h1 class="hero-h1">Elevating Hospitality<br/>Through <em>People & Vision</em></h1>
+    <p class="hero-sub">We build meaningful hospitality experiences — through purposeful management, people-centered service culture, and a relentless commitment to sustainable growth.</p>
+    <div class="hero-cta-row">
+      <a href="#services" class="btn-gold">Explore Our Services</a>
+      <a href="#inquiry" class="btn-outline-w">Start a Conversation</a>
+    </div>
+  </div>
+  <div class="scroll-hint"><div class="s-line"></div><span>Scroll</span></div>
+</section>
+
+<!-- ═══ BOOKING BAR ═══ -->
+<div id="booking">
+  <div class="bk-inner">
+    <div class="bk-field">
+      <label>Select Property</label>
+      <select>
+        <option>Ascent Hotel & Cafe Malang</option>
+        <option>Ascent Premiere Hotel & Convention Malang</option>
+        <option>Ascent Premiere Hotel & Convention Pasuruan</option>
+        <option>Tidar Hotel & Cottages</option>
+        <option>D'Fresh Guest House & Resto</option>
+      </select>
+    </div>
+    <div class="bk-field">
+      <label>Check In — Check Out</label>
+      <div class="bk-date-row">
+        <input type="date" value="2026-05-24"/>
+        <span class="bk-sep">→</span>
+        <input type="date" value="2026-05-25"/>
+      </div>
+    </div>
+    <div class="bk-field">
+      <label>Room</label>
+      <div class="bk-room-row">
+        <span class="bk-room-text">1 Room, 2 Adult, 0 Child</span>
+        <div class="bk-room-plus">+</div>
+      </div>
+    </div>
+    <div class="bk-field">
+      <label>Promo Code</label>
+      <input type="text" placeholder="Enter code"/>
+    </div>
+    <div class="bk-field last-f" style="padding-left:22px">
+      <button class="bk-btn">Search</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ STORY OF ASCENT ═══ -->
+<section id="story">
+  <div class="container">
+    <div class="story-grid">
+      <div class="story-left reveal">
+        <div class="story-eyebrow-line"><span>Our Founding Story</span></div>
+        <h2 class="story-h2">Born From <em>Purpose</em>,<br/>Built for Growth</h2>
+        <p class="story-lead">"We saw challenges as opportunities, and people as our greatest asset."</p>
+        <p class="story-body">Ascent Hospitality Group was founded in January 2022, during a global pandemic. While many saw disruption, we saw possibility — an opening to build something more intentional, more human, and more meaningful than what existed before.</p>
+        <p class="story-body">The name "Ascent" is no coincidence. In Bahasa, it reflects <em>pendakian</em> — a climb, a deliberate upward movement. It captures our belief that by staying true to our values and vision, we will always rise. Based in Malang, we manage properties across East Java and are building a hospitality ecosystem that connects people, places, and genuine experiences.</p>
+        <p class="story-body">We are not just hotel operators. We are hospitality builders — seeking business owners and partners who believe, as we do, that great hospitality begins with great people and a clear sense of purpose.</p>
+        <div class="story-signature">
+          <img class="story-sig-avatar" src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=200&q=80" alt="Melissa Tania"/>
+          <div class="story-sig-info">
+            <div class="story-sig-name">Melissa Tania</div>
+            <div class="story-sig-role">Director — Ascent Hospitality Group</div>
+          </div>
+        </div>
+      </div>
+      <div class="story-right reveal rd2">
+        <div class="story-img-grid">
+          <div class="img-a">
+            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=700&q=80" alt="Ascent Hotel Atmosphere"/>
+          </div>
+          <div class="img-b">
+            <img src="https://images.unsplash.com/photo-1529543544282-ea669407fca3?w=500&q=80" alt="Hospitality Team"/>
+          </div>
+          <div class="img-c" style="position:relative">
+            <img src="https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?w=500&q=80" alt="Hotel Room"/>
+            <div class="story-img-badge">
+              <span>Est.</span>
+              <p>January 2022</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ VISION & MISSION ═══ -->
+<section id="vision" style="padding:100px 0">
+  <div class="vision-bg"></div>
+  <div class="vision-inner">
+    <div class="container">
+      <div class="vision-header reveal">
+        <span class="sec-eye" style="color:var(--gold-light)">Our Direction</span>
+        <h2 class="sec-title" style="color:var(--white)">Vision <em>&</em> Mission</h2>
+        <p>Guiding every decision, every service, and every human interaction we make.</p>
+      </div>
+      <div class="vm-grid reveal rd1">
+        <div class="vm-block">
+          <div class="vm-icon">
+            <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="12"/><circle cx="20" cy="20" r="4"/><line x1="20" y1="2" x2="20" y2="10"/><line x1="20" y1="30" x2="20" y2="38"/><line x1="2" y1="20" x2="10" y2="20"/><line x1="30" y1="20" x2="38" y2="20"/></svg>
+          </div>
+          <span class="vm-label">Our Vision</span>
+          <h3 class="vm-headline">Become the Most <em>Sustainable</em> Local Hospitality Management</h3>
+          <p class="vm-body">We envision a future where Ascent is recognized as the benchmark of sustainable, people-centered hospitality management in East Java — a model that balances operational excellence with genuine community impact.</p>
+          <div class="vm-pillars">
+            <div class="vm-pillar">Regional hospitality leadership</div>
+            <div class="vm-pillar">Long-term sustainable growth</div>
+            <div class="vm-pillar">Community-centered operations</div>
+            <div class="vm-pillar">Authentic local hospitality identity</div>
+          </div>
+        </div>
+        <div class="vm-divider"></div>
+        <div class="vm-block">
+          <div class="vm-icon">
+            <svg viewBox="0 0 40 40"><path d="M8 20 L16 28 L32 12"/><circle cx="20" cy="20" r="18"/></svg>
+          </div>
+          <span class="vm-label">Our Mission</span>
+          <h3 class="vm-headline">Immersive Experiences Through <em>Continuous Innovation</em></h3>
+          <p class="vm-body">Provide immersive hospitality experiences through high-quality services and products — accompanied by continuous innovation that enables us to grow meaningfully alongside all our stakeholders, partners, and communities.</p>
+          <div class="vm-pillars">
+            <div class="vm-pillar">High-quality service delivery</div>
+            <div class="vm-pillar">Continuous product innovation</div>
+            <div class="vm-pillar">Stakeholder growth partnership</div>
+            <div class="vm-pillar">Meaningful guest experience design</div>
+          </div>
+        </div>
+      </div>
+      <div class="vm-metrics reveal rd2">
+        <div class="vm-metric">
+          <span class="vm-num">5</span>
+          <span class="vm-lbl">Properties Managed</span>
+        </div>
+        <div class="vm-metric">
+          <span class="vm-num">2022</span>
+          <span class="vm-lbl">Founded in Malang</span>
+        </div>
+        <div class="vm-metric">
+          <span class="vm-num">500+</span>
+          <span class="vm-lbl">Events Organized</span>
+        </div>
+        <div class="vm-metric">
+          <span class="vm-num">100%</span>
+          <span class="vm-lbl">People-Centered</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ OUR PEOPLE ═══ -->
+<section id="people">
+  <div class="container">
+    <div class="people-intro reveal">
+      <div>
+        <span class="sec-eye">The Heart of Ascent</span>
+        <h2 class="sec-title">Our <em>People</em></h2>
+      </div>
+      <div class="people-intro-right">
+        <p>At Ascent, we are deeply committed to continuous learning and development. Every team member receives ongoing growth opportunities through our comprehensive program — because we believe exceptional hospitality begins with exceptional people.</p>
+        <p class="people-tagline">"Hospitality starts with heart."</p>
+      </div>
+    </div>
+
+    <div class="people-grid reveal rd1">
+      <!-- Featured card -->
+      <div class="people-card featured">
+        <div class="people-card-img">
+          <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=700&q=80" alt="Melissa Tania"/>
+          <div class="people-card-overlay"></div>
+        </div>
+        <div class="people-card-info">
+          <h3 class="people-card-name">Melissa Tania</h3>
+          <p class="people-card-role">Ascent Hospitality Group Director</p>
+          <p class="people-card-quote">"We build hospitality not just through properties — but through the people who care."</p>
+        </div>
+      </div>
+      <!-- Corporate Team -->
+      <div class="people-card">
+        <div class="people-card-img">
+          <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=700&q=80" alt="Corporate Team"/>
+          <div class="people-card-overlay"></div>
+        </div>
+        <div class="people-card-info">
+          <h3 class="people-card-name">Corporate Team</h3>
+          <p class="people-card-role">Strategy & Operations</p>
+          <p class="people-card-quote">"Behind every great property is a stronger team."</p>
+        </div>
+      </div>
+      <!-- Property GM -->
+      <div class="people-card">
+        <div class="people-card-img">
+          <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=700&q=80" alt="Property GM"/>
+          <div class="people-card-overlay"></div>
+        </div>
+        <div class="people-card-info">
+          <h3 class="people-card-name">Property GM Team</h3>
+          <p class="people-card-role">General Managers — All Properties</p>
+          <p class="people-card-quote">"Every property has its own soul. Our job is to bring it to life."</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="people-philosophy reveal rd2">
+      <div class="people-phil-item">
+        <span class="people-phil-num">01</span>
+        <h4 class="people-phil-title">Grow Together</h4>
+        <p class="people-phil-body">We invest in our people before we invest in our properties. Every team member at Ascent receives structured career development, mentoring, and growth opportunities.</p>
+      </div>
+      <div class="people-phil-item">
+        <span class="people-phil-num">02</span>
+        <h4 class="people-phil-title">Lead With Empathy</h4>
+        <p class="people-phil-body">Our leadership style is human-first. We believe that empathy, genuine care, and strong values are the true engines of operational excellence in hospitality.</p>
+      </div>
+      <div class="people-phil-item">
+        <span class="people-phil-num">03</span>
+        <h4 class="people-phil-title">Build Culture</h4>
+        <p class="people-phil-body">We do not just hire for skills. We hire for character. The Ascent culture is defined by hospitality heart, intellectual curiosity, and an unshakable commitment to guest experience.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ OUR SERVICES ═══ -->
+<section id="services">
+  <div class="container">
+    <div class="svc-hero-banner reveal">
+      <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=1400&q=80" alt="Strategic Hospitality Management"/>
+      <div class="svc-hero-banner-overlay"></div>
+      <div class="svc-hero-banner-content">
+        <span class="svc-banner-eye">Strategic Hospitality Management</span>
+        <h2 class="svc-banner-h">Let's Build <em>Hospitality</em><br/>Together</h2>
+        <p class="svc-banner-p">We are ready to partner with property owners, investors, and businesses who believe that great hospitality is more than a building — it is a people-centered movement that grows with purpose.</p>
+        <a href="#inquiry" class="btn-gold">Start a Partnership</a>
+      </div>
+    </div>
+
+    <div class="sec-hdr center reveal">
+      <span class="sec-eye">What We Offer</span>
+      <h2 class="sec-title">Our <em>Capabilities</em></h2>
+      <p style="font-size:15px;color:var(--text-muted);max-width:560px;margin:18px auto 0;line-height:1.8">End-to-end hospitality management and consulting — delivered with operational precision and human warmth.</p>
+    </div>
+
+    <div class="svc-grid reveal rd1">
+      <div class="svc-card">
+        <div class="svc-card-img">
+          <img src="https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?w=700&q=80" alt="Hotel Management"/>
+        </div>
+        <div class="svc-card-body">
+          <div class="svc-card-icon">
+            <svg viewBox="0 0 32 32"><rect x="4" y="12" width="24" height="16" rx="2"/><path d="M10 12V8a6 6 0 0112 0v4"/><line x1="16" y1="18" x2="16" y2="22"/></svg>
+          </div>
+          <h3 class="svc-card-title">Hotel Management</h3>
+          <p>Full-spectrum property management — from daily operations and revenue optimization to guest experience design and team development. We run your hotel so it runs beautifully.</p>
+          <a href="#inquiry" class="svc-card-link">Inquire Now →</a>
+        </div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-card-img">
+          <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=700&q=80" alt="Hospitality Consulting"/>
+        </div>
+        <div class="svc-card-body">
+          <div class="svc-card-icon">
+            <svg viewBox="0 0 32 32"><circle cx="16" cy="10" r="5"/><path d="M6 28c0-5.523 4.477-10 10-10s10 4.477 10 10"/><line x1="22" y1="16" x2="28" y2="10"/><line x1="25" y1="10" x2="28" y2="10"/><line x1="28" y1="10" x2="28" y2="13"/></svg>
+          </div>
+          <h3 class="svc-card-title">Hospitality Consulting</h3>
+          <p>Strategic advisory for property owners and investors. We assess, diagnose, and prescribe — helping you understand where your hospitality business stands and where it can go.</p>
+          <a href="#inquiry" class="svc-card-link">Inquire Now →</a>
+        </div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-card-img">
+          <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=700&q=80" alt="Event & Convention"/>
+        </div>
+        <div class="svc-card-body">
+          <div class="svc-card-icon">
+            <svg viewBox="0 0 32 32"><rect x="4" y="8" width="24" height="20" rx="2"/><line x1="4" y1="14" x2="28" y2="14"/><line x1="10" y1="4" x2="10" y2="12"/><line x1="22" y1="4" x2="22" y2="12"/></svg>
+          </div>
+          <h3 class="svc-card-title">Events & Convention</h3>
+          <p>We design and execute corporate events, conferences, weddings, and social gatherings across our properties — with the operational confidence of an experienced hospitality group.</p>
+          <a href="#inquiry" class="svc-card-link">Inquire Now →</a>
+        </div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-card-img">
+          <img src="https://images.unsplash.com/photo-1559305616-3f99cd43e353?w=700&q=80" alt="F&B Concept"/>
+        </div>
+        <div class="svc-card-body">
+          <div class="svc-card-icon">
+            <svg viewBox="0 0 32 32"><path d="M6 6v8a6 6 0 0012 0V6"/><line x1="12" y1="20" x2="12" y2="28"/><line x1="8" y1="28" x2="16" y2="28"/><line x1="20" y1="6" x2="20" y2="14"/><path d="M20 14a4 4 0 004-4V6"/></svg>
+          </div>
+          <h3 class="svc-card-title">F&B Concept Development</h3>
+          <p>From rooftop cafes to all-day dining restaurants, we develop food & beverage concepts that complement the hotel experience and create standalone destination value.</p>
+          <a href="#inquiry" class="svc-card-link">Inquire Now →</a>
+        </div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-card-img">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700&q=80" alt="Revenue Strategy"/>
+        </div>
+        <div class="svc-card-body">
+          <div class="svc-card-icon">
+            <svg viewBox="0 0 32 32"><polyline points="4,24 12,14 18,20 28,8"/><line x1="22" y1="8" x2="28" y2="8"/><line x1="28" y1="8" x2="28" y2="14"/></svg>
+          </div>
+          <h3 class="svc-card-title">Revenue & Growth Strategy</h3>
+          <p>Data-informed revenue management, channel optimization, pricing strategy, and occupancy growth planning — designed to maximize property performance without sacrificing guest experience.</p>
+          <a href="#inquiry" class="svc-card-link">Inquire Now →</a>
+        </div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-card-img">
+          <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=700&q=80" alt="Training & Development"/>
+        </div>
+        <div class="svc-card-body">
+          <div class="svc-card-icon">
+            <svg viewBox="0 0 32 32"><circle cx="16" cy="10" r="5"/><path d="M6 28c0-5.523 4.477-10 10-10s10 4.477 10 10"/><polyline points="13,19 16,22 19,19"/></svg>
+          </div>
+          <h3 class="svc-card-title">Training & People Development</h3>
+          <p>We build the human foundation of your hospitality operation — from front-line service training and leadership development to building a sustainable internal culture.</p>
+          <a href="#inquiry" class="svc-card-link">Inquire Now →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="svc-partnership-strip reveal rd2">
+      <div class="svc-strip-left">
+        <h3 class="svc-strip-title">Ready to Grow Your<br/><em>Hospitality Business?</em></h3>
+        <p class="svc-strip-sub">We are actively looking for property owners and investors who share our vision of purposeful, sustainable hospitality growth across East Java.</p>
+      </div>
+      <div class="svc-strip-cta-row">
+        <a href="#inquiry" class="btn-gold">Start Partnership</a>
+        <a href="mailto:melissa@ascenthospitalitygroup.com" class="btn-outline-w">Email Us Directly</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ INQUIRY / CONTACT FORM ═══ -->
+<section id="inquiry">
+  <div class="container">
+    <div class="inq-grid">
+      <div class="inq-left reveal">
+        <span class="sec-eye">Get in Touch</span>
+        <h2 class="sec-title">Start a <em>Conversation</em><br/>With Us</h2>
+        <p class="inq-desc">Whether you are a property owner, an investor, or a business looking to build a hospitality venture — we would love to hear your story and explore how Ascent can help you grow.</p>
+
+        <div class="inq-trust">
+          <div class="inq-trust-item">
+            <div class="inq-trust-dot"></div>
+            <div class="inq-trust-text">
+              <div class="inq-trust-title">Partnership Ready</div>
+              <div class="inq-trust-body">We engage every inquiry with full executive attention and a genuine commitment to understanding your hospitality vision.</div>
+            </div>
+          </div>
+          <div class="inq-trust-item">
+            <div class="inq-trust-dot"></div>
+            <div class="inq-trust-text">
+              <div class="inq-trust-title">Regional Expertise</div>
+              <div class="inq-trust-body">Deep operational knowledge across Malang, Pasuruan, and East Java — we understand the local market better than anyone.</div>
+            </div>
+          </div>
+          <div class="inq-trust-item">
+            <div class="inq-trust-dot"></div>
+            <div class="inq-trust-text">
+              <div class="inq-trust-title">Human-Centered Approach</div>
+              <div class="inq-trust-body">Every partnership we build is grounded in trust, transparency, and a long-term commitment to mutual growth.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="inq-contact-strip">
+          <div class="inq-contact-label">Contact Directly</div>
+          <div class="inq-contact-item">
+            <span>📱</span>
+            <a href="https://wa.me/6282228885964">+62 822 2888 5964</a>
+          </div>
+          <div class="inq-contact-item">
+            <span>✉</span>
+            <a href="mailto:management@ascenthospitalitygroup.com">management@ascenthospitalitygroup.com</a>
+          </div>
+          <div class="inq-contact-item">
+            <span>📍</span>
+            <span>Jl. Jaksa Agung Suprapto 75A, Malang, Indonesia</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="inq-form reveal rd2">
+        <h3 class="form-title">Send Us a Message</h3>
+        <p class="form-sub">Fill in your details and we will get back to you within 24 hours.</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name *</label>
+            <input type="text" placeholder="Full name"/>
+          </div>
+          <div class="form-group">
+            <label>Your Email *</label>
+            <input type="email" placeholder="email@example.com"/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="text" placeholder="+62 ..."/>
+          </div>
+          <div class="form-group">
+            <label>Inquiry Type *</label>
+            <select>
+              <option value="" disabled selected>Select inquiry type</option>
+              <option>Hotel Management Partnership</option>
+              <option>Hospitality Consulting</option>
+              <option>Event & Convention</option>
+              <option>F&B Concept Development</option>
+              <option>Revenue Strategy</option>
+              <option>Training & Development</option>
+              <option>General Inquiry</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Subject *</label>
+            <input type="text" placeholder="Brief subject line"/>
+          </div>
+          <div class="form-group">
+            <label>Property / Company Name</label>
+            <input type="text" placeholder="Optional"/>
+          </div>
+        </div>
+        <div class="form-row full">
+          <div class="form-group">
+            <label>Your Message *</label>
+            <textarea placeholder="Tell us about your property, vision, or inquiry..."></textarea>
+          </div>
+        </div>
+        <button class="form-submit">Send Message →</button>
+        <p class="form-note">By submitting this form, you agree to be contacted by our team. We respect your privacy and will never share your details with third parties.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer id="footer">
+  <div class="container">
+    <div class="ft-grid">
+      <div>
+        <div class="ft-vid">
+          <iframe src="https://www.youtube.com/embed/128ie627Zdc?si=zjSg1cbJ6pNhhkY6"
+            title="Ascent Hospitality Group Company Profile"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+        </div>
+      </div>
+      <div>
+        <h3 class="ft-brand">Ascent Hospitality Group</h3>
+        <div class="ft-ci"><span class="ft-ci-icon">📍</span><span>Jl. Jaksa Agung Suprapto 75A,<br/>Malang, Indonesia</span></div>
+        <div class="ft-ci"><span class="ft-ci-icon">🗺</span><a href="https://maps.app.goo.gl/juhbkFteNZY4zHPb6" target="_blank">View on Map</a></div>
+        <div class="ft-ci"><span class="ft-ci-icon">📱</span><a href="https://wa.me/6282228885964">+62 822 2888 5964</a></div>
+        <div class="ft-ci"><span class="ft-ci-icon">✉</span><a href="mailto:management@ascenthospitalitygroup.com">management@ascenthospitalitygroup.com</a></div>
+        <div class="ft-socials">
+          <a href="https://instagram.com/ascenthospitalitygroup" class="ft-spill" target="_blank">Instagram</a>
+          <a href="https://www.tiktok.com/@ascenthospitalitygroup" class="ft-spill" target="_blank">TikTok</a>
+          <a href="https://www.youtube.com/@ascenthospitalitygroup" class="ft-spill" target="_blank">YouTube</a>
+          <a href="https://www.linkedin.com/company/ascenthospitality/" class="ft-spill" target="_blank">LinkedIn</a>
+        </div>
+        <div class="ft-ctas">
+          <a href="#inquiry" class="ft-cta">Partnership Inquiry</a>
+          <a href="#" class="ft-cta">Join Our Team</a>
+          <a href="index.html" class="ft-cta">Back to Home</a>
+        </div>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <p>© Copyright 2024 Ascent Hospitality Group</p>
+      <p>Developed by <a href="mailto:info@finleydigital.com">Finley Digital Solusitek</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* NAVBAR */
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>60));
+
+/* SCROLL REVEAL */
+const revEls=document.querySelectorAll('.reveal');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target)}});
+},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+revEls.forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
